@@ -1,0 +1,39 @@
+[package]
+name = "gx-table"
+description = "Gaussian Host and Guest Bot adapters for magic-table/v1"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "gx-table-host"
+path = "src/bin/gx-table-host.rs"
+
+[[bin]]
+name = "gx-table-bot"
+path = "src/bin/gx-table-bot.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+gx-bench = { path = "../gx-bench" }
+gx-compile = { path = "../gx-compile" }
+gx-core = { path = "../gx-core" }
+gx-encode = { path = "../gx-encode" }
+gx-front = { path = "../gx-front" }
+gx-policy = { path = "../gx-policy" }
+gx-prog = { path = "../gx-prog" }
+gx-search = { path = "../gx-search" }
+gx-server = { path = "../gx-server" }
+gx-state = { path = "../gx-state" }
+gx-view = { path = "../gx-view" }
+magic-table-botkit = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+magic-table-catalog = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+magic-table-proto = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+magic-table-transport = { git = "https://github.com/vishvananda/magic-table", branch = "main" }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true
